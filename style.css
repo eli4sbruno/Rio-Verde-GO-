@@ -1,0 +1,27 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f0f4f8;
+}
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 300px;
+    max-height: 400px;
+}
+@media (min-width: 768px) {
+    .chart-container {
+        height: 400px;
+    }
+}
+.kpi-value {
+    font-weight: 900;
+    font-size: 2.5rem;
+    line-height: 1.1;
+}
+.kpi-label {
+    font-size: 0.9rem;
+    color: #4A5568;
+}

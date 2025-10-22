@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infográfico: Análise de Rio Verde (GO)</title>
+    <!-- Carregamento do Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carregamento do Chart.js via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Link para o arquivo de estilos separado -->
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-black text-[#00A6A6] uppercase tracking-wide">Rio Verde (GO)</h1>
+            <p class="text-xl md:text-2xl font-bold text-[#3A3A3D] mt-2">Um Gigante do Agro em um Dilema de Crescimento</p>
+            <p class="max-w-3xl mx-auto mt-4 text-gray-600">
+                Uma análise visual da trajetória de Rio Verde, destacando seu impressionante dinamismo econômico e demográfico em contraste com os desafios fiscais emergentes, com base em dados do IBGE e Siconfi (2010-2024).
+            </p>
+        </header>
+
+        <section id="kpis" class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <div class="bg-white rounded-xl shadow-lg p-6 text-center transition-transform transform hover:scale-105">
+                <p class="kpi-value text-[#00A6A6]">+33,56%</p>
+                <p class="kpi-label mt-2">Crescimento Populacional (2010-2019)</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-6 text-center transition-transform transform hover:scale-105">
+                <p class="kpi-value text-[#F2C14E]">R$ 65,9 mil</p>
+                <p class="kpi-label mt-2">PIB per Capita (2021), 53,7% acima da média nacional</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-6 text-center transition-transform transform hover:scale-105">
+                <p class="kpi-value text-[#F87060]">-R$ 73,7 mi</p>
+                <p class="kpi-label mt-2">Saldo Orçamentário (Receitas - Despesas Empenhadas em 2023)</p>
+            </div>
+        </section>
+
+        <main class="space-y-12">
+
+            <section id="demografia" class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-[#3A3A3D] mb-2">O Boom Demográfico</h2>
+                <p class="text-gray-600 mb-6 max-w-4xl">O crescimento populacional acelerado de Rio Verde, muito acima da média nacional, é o principal motor de sua expansão, mas também a fonte de uma imensa pressão sobre a infraestrutura e os serviços públicos.</p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="font-bold text-center mb-2">Evolução da População Residente</h3>
+                        <div class="chart-container h-64 md:h-80">
+                            <canvas id="populacaoChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-6">
+                        <h3 class="font-bold mb-4">A Pressão sobre a Infraestrutura</h3>
+                        <p class="mb-4">Este rápido aumento populacional exige investimentos massivos para evitar a degradação dos serviços essenciais. Dados de 2010 já indicavam desafios significativos:</p>
+                        <ul class="space-y-3">
+                            <li class="flex items-center"><span class="text-2xl mr-3">🛣️</span> Apenas <strong>20,6%</strong> das vias públicas tinham urbanização adequada.</li>
+                            <li class="flex items-center"><span class="text-2xl mr-3">💧</span> Apenas <strong>60,2%</strong> dos domicílios tinham esgotamento sanitário adequado.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="economia" class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                 <h2 class="text-2xl md:text-3xl font-bold text-[#3A3A3D] mb-2">Potência Econômica Nacional</h2>
+                <p class="text-gray-600 mb-6 max-w-4xl">Impulsionado pelo agronegócio, o PIB per capita de Rio Verde não apenas cresceu vertiginosamente, mas superou em muito a média nacional. No entanto, a riqueza gerada ainda não se traduz em equidade para toda a população.</p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="font-bold text-center mb-2">Crescimento do PIB per Capita</h3>
+                        <div class="chart-container h-80">
+                            <canvas id="pibPerCapitaChart"></canvas>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-center mb-2">Comparativo PIB per Capita (2021)</h3>
+                         <div class="chart-container h-80">
+                            <canvas id="pibComparativoChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2">
+                        <h3 class="font-bold text-center mb-2 mt-8">O Desafio da Distribuição de Renda (2010)</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                           <div class="chart-container max-w-sm h-64 md:h-80">
+                                <canvas id="rendaChart"></canvas>
+                           </div>
+                           <p class="text-gray-700">Apesar da alta produtividade, dados de 2010 mostravam que <strong>30% da população</strong> vivia com rendimento mensal de até meio salário mínimo, indicando uma significativa concentração de renda que coexiste com a pujança econômica.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="fiscal" class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-[#3A3A3D] mb-2">O Desafio Fiscal</h2>
+                <p class="text-gray-600 mb-6 max-w-4xl">Os dados fiscais mais recentes revelam a tensão financeira do município. As despesas comprometidas para sustentar o crescimento superaram a arrecadação, gerando um déficit que pressiona os orçamentos futuros.</p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="font-bold text-center mb-2">Balanço Orçamentário (2023)</h3>
+                         <div class="chart-container h-80">
+                            <canvas id="orcamentoChart"></canvas>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-center mb-2">Dependência de Receitas Externas (2015)</h3>
+                         <div class="chart-container max-w-sm h-64 md:h-80">
+                            <canvas id="receitasExternasChart"></canvas>
+                        </div>
+                        <p class="text-center mt-4 text-gray-700">Mais da metade da receita municipal vinha de transferências, limitando a autonomia fiscal e aumentando a vulnerabilidade a mudanças nas políticas federais e estaduais.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="conclusao" class="text-center">
+                 <h2 class="text-2xl md:text-3xl font-bold text-[#3A3A3D] mb-2">Conclusões e Caminhos Futuros</h2>
+                <p class="max-w-3xl mx-auto mt-4 text-gray-600 mb-8">Rio Verde é um caso exemplar de sucesso econômico que gera desafios complexos de governança. Para garantir a sustentabilidade, a gestão municipal precisa focar em converter a imensa riqueza produtiva em autonomia fiscal e desenvolvimento social equitativo.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <p class="text-4xl mb-3">📈</p>
+                        <h3 class="font-bold">Monitorar o PIB</h3>
+                        <p class="text-sm text-gray-600">Acompanhar os novos dados do PIB para avaliar a resiliência do crescimento econômico.</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <p class="text-4xl mb-3">💸</p>
+                        <h3 class="font-bold">Gerir Passivos Fiscais</h3>
+                        <p class="text-sm text-gray-600">Administrar o déficit de R$ 73,7 milhões para não comprometer investimentos futuros.</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <p class="text-4xl mb-3">🧑‍🤝‍🧑</p>
+                        <h3 class="font-bold">Avaliar a Riqueza</h3>
+                        <p class="text-sm text-gray-600">Analisar indicadores sociais para garantir que o crescimento beneficie toda a população.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        
+        <footer class="text-center mt-12 pt-8 border-t border-gray-200">
+            <p class="text-sm text-gray-500">Infográfico gerado com base no relatório "Rio Verde (GO): Uma Avaliação Estatística e Fiscal Detalhada Baseada em Indicadores do IBGE e Siconfi (2010–2024)".</p>
+        </footer>
+    </div>
+
+<!-- Link para o arquivo JavaScript separado -->
+<script src="script.js"></script>
+
+</body>
+</html>
